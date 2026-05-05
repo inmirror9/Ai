@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥台南2天1夜最狠窮遊版</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full bg-white shadow z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex gap-3 text-sm overflow-x-auto">
+    <button onclick="showSection('overview')">總覽</button>
+    <button onclick="showSection('day1')">Day1🔥</button>
+    <button onclick="showSection('day2')">Day2🔥</button>
+    <button onclick="showSection('food')">吃爆</button>
+    <button onclick="showSection('transport')">交通</button>
+    <button onclick="showSection('prep')">攻略</button>
+  </div>
+</nav>
+
+<div class="pt-16 max-w-6xl mx-auto p-4">
+
+<!-- Overview -->
+<section id="overview" class="section">
+<h1 class="text-2xl font-bold mb-4">🔥台南極限窮遊（順路不繞）</h1>
+<p class="mb-2">策略：市區一天｜安平四草一天｜騎車≦15分鐘</p>
+<canvas id="chart"></canvas>
+</section>
+
+<!-- Day1 市區爆吃 -->
+<section id="day1" class="section hidden">
+<h2 class="text-xl font-bold mb-4">Day1（市區一條線）</h2>
+<div class="space-y-4">
+
+<div class="border-l-4 pl-4">
+<p>13:00 高鐵→租車</p>
+<a href="https://maps.google.com?q=台南高鐵站" target="_blank">地圖</a>
+<p class="text-sm">→奇美 15分鐘</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>13:30 奇美博物館（1.5hr）</p>
+<a href="https://maps.google.com?q=奇美博物館" target="_blank">地圖</a>
+<p class="text-sm">👉室內避暑</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>15:30 回市區住宿放行李</p>
+<p class="text-sm">→國華街 10分鐘</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>16:00 國華街＋水仙宮（2hr）</p>
+<a href="https://maps.google.com?q=國華街" target="_blank">地圖</a>
+<p class="text-sm">🔥連吃：碗粿→蝦捲→冰</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>18:30 神農街（拍照30min）</p>
+<a href="https://maps.google.com?q=神農街" target="_blank">地圖</a>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>19:30 花園夜市（主戰場）</p>
+<a href="https://maps.google.com?q=花園夜市" target="_blank">地圖</a>
+<p class="text-sm">👉晚餐直接在這解決</p>
+</div>
+
+</div>
+</section>
+
+<!-- Day2 安平四草 -->
+<section id="day2" class="section hidden">
+<h2 class="text-xl font-bold mb-4">Day2（海線順跑）</h2>
+<div class="space-y-4">
+
+<div class="border-l-4 pl-4">
+<p>09:00 赤崁樓</p>
+<a href="https://maps.google.com?q=赤崁樓" target="_blank">地圖</a>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>10:30 安平古堡＋老街（2hr）</p>
+<a href="https://maps.google.com?q=安平古堡" target="_blank">地圖</a>
+<p class="text-sm">🔥蝦餅＋牛肉湯</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>13:30 四草綠色隧道（1.5hr）</p>
+<a href="https://maps.google.com?q=四草綠色隧道" target="_blank">地圖</a>
+<p class="text-sm">👉最晚14:00要到</p>
+</div>
+
+<div class="border-l-4 pl-4">
+<p>16:00 回市區→還車→高鐵</p>
+</div>
+
+</div>
+</section>
+
+<!-- Food -->
+<section id="food" class="section hidden">
+<h2 class="text-xl font-bold mb-4">🔥爆吃清單</h2>
+<div class="mb-4">
+<button onclick="filterFood('all')">全部</button>
+<button onclick="filterFood('main')">主食</button>
+<button onclick="filterFood('dessert')">甜點</button>
+</div>
+
+<div id="foodList" class="space-y-2">
+<div data-type="main">阿堂鹹粥 <a href="https://maps.google.com?q=阿堂鹹粥" target="_blank">地圖</a></div>
+<div data-type="main">文章牛肉湯 <a href="https://maps.google.com?q=文章牛肉湯" target="_blank">地圖</a></div>
+<div data-type="main">富盛號碗粿 <a href="https://maps.google.com?q=富盛號碗粿" target="_blank">地圖</a></div>
+<div data-type="dessert">蜷尾家冰淇淋 <a href="https://maps.google.com?q=蜷尾家" target="_blank">地圖</a></div>
+</div>
+</section>
+
+<!-- Transport -->
+<section id="transport" class="section hidden">
+<h2 class="text-xl font-bold mb-3">交通策略</h2>
+<ul class="list-disc ml-6">
+<li>高鐵：早鳥票省</li>
+<li>WeMo：2天約600-800</li>
+<li>原則：單段不超過15分鐘</li>
+</ul>
+</section>
+
+<!-- Prep -->
+<section id="prep" class="section hidden">
+<h2 class="text-xl font-bold">🔥生存攻略</h2>
+<ul class="list-disc ml-6">
+<li>5月台南=超熱 → 下午排室內</li>
+<li>夜市當主餐最省錢</li>
+<li>熱門店排隊>20分鐘直接放棄</li>
+<li>隨時備水</li>
+</ul>
+</section>
+
+</div>
+
+<script>
+function showSection(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function filterFood(type){
+ document.querySelectorAll('#foodList div').forEach(el=>{
+  el.style.display=(type==='all'||el.dataset.type===type)?'block':'none';
+ });
+}
+
+new Chart(document.getElementById('chart'),{
+ type:'bar',
+ data:{labels:['高鐵','租車','吃'],datasets:[{label:'花費',data:[1500,700,1200]}]},
+ options:{plugins:{tooltip:{enabled:true}}}
+});
+</script>
+
+</body>
+</html>
